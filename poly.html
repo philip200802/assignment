@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polytechnic Grading System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-start: #4facfe;
+            --bg-end: #00f2fe;
+            --panel: rgba(255, 255, 255, 0.92);
+            --text: #0f172a;
+            --accent: #259bff;
+            --accent-dark: #0f7dd6;
+            --soft-border: rgba(255, 255, 255, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.18), transparent 36%),
+                radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.16), transparent 34%),
+                linear-gradient(130deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.55;
+            z-index: 0;
+        }
+
+        .orb.one {
+            width: 360px;
+            height: 360px;
+            background: #b8e1ff;
+            top: -120px;
+            left: -100px;
+        }
+
+        .orb.two {
+            width: 320px;
+            height: 320px;
+            background: #a0ecff;
+            bottom: -140px;
+            right: -60px;
+        }
+
+        .card {
+            width: min(520px, 92vw);
+            background: var(--panel);
+            border-radius: 20px;
+            padding: 40px 34px;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--soft-border);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-self: flex-start;
+            background: rgba(37, 155, 255, 0.12);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            line-height: 1.2;
+            text-align: left;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .field label {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .input-field {
+            width: 100%;
+            height: 52px;
+            padding: 0 14px;
+            border: 2px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-align: center;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(37, 155, 255, 0.2);
+        }
+
+        .actions {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn {
+            background: linear-gradient(120deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(37, 155, 255, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            flex: 1 1 180px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(37, 155, 255, 0.36);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 10px 24px rgba(37, 155, 255, 0.3);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--soft-border);
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 2;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+        }
+
+        .hint {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        #show4 {
+            display: none;
+            font-weight: 700;
+            color: #d14343;
+            background: rgba(209, 67, 67, 0.08);
+            border: 1px solid rgba(209, 67, 67, 0.22);
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        #show5 {
+            display: none;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 6px;
+            padding: 14px 12px;
+            border-radius: 12px;
+            border: 1px dashed rgba(0, 0, 0, 0.12);
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 20px;
+            }
+
+            .card {
+                padding: 30px 24px;
+                gap: 14px;
+            }
+
+            .back-btn {
+                top: 18px;
+                left: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <a class="back-btn" href="index.html">← Back to Home</a>
+
+    <main class="card">
+        <span class="eyebrow">Instant result</span>
+        <h1>Polytechnic Grading System</h1>
+        <p class="subtitle">Enter your GPA on the 0.0 - 4.0 scale to see your grade band.</p>
+
+        <div class="field">
+            <label for="numberThree">GPA (0.0 - 4.0)</label>
+            <input type="number" placeholder="Enter your point" class="input-field" id="numberThree" step="0.1" min="0"
+                max="4">
+        </div>
+
+        <div class="actions">
+            <button class="submit-btn" onclick="validate()">Calculate</button>
+            <span class="hint">Tap calculate to view your grade.</span>
+        </div>
+
+        <div id="show4">Invalid input! Please enter a value between 0.0 and 4.0.</div>
+        <div id="show5"></div>
+    </main>
+
+</body>
+<script src="poly.js">
+
+
+    
+</script>
+
+</html>

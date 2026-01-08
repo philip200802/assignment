@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grading Systems Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-fade-in-down {
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.6s ease-out forwards;
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .delay-5 {
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .delay-6 {
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* New styling helpers */
+        .section-title {
+            color: white;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+        }
+
+        .section-lead {
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            max-width: 720px;
+            margin: 12px auto 36px;
+        }
+
+        .quick-card {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            backdrop-filter: blur(10px);
+            height: 100%;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .how-step {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.18);
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 18px;
+            padding: 24px;
+            height: 100%;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+        }
+
+        .testimonial-quote {
+            font-size: 1.05rem;
+            color: #374151;
+            line-height: 1.7;
+        }
+
+        .faq-accordion .accordion-button {
+            font-weight: 700;
+            color: #333;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .faq-accordion .accordion-item {
+            border: none;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+            margin-bottom: 14px;
+        }
+
+        .cta-ribbon {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecf70 100%);
+            color: #1f2937;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+        }
+
+        .btn-soft-dark {
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-soft-dark:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+        }
+
+        #toTop {
+            position: fixed;
+            right: 20px;
+            bottom: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 2000;
+        }
+
+        #toTop.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body
+    style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh;">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg animate-fade-in-down"
+        style=" backdrop-filter: blur(30px); padding: 1rem 0; position: sticky; top: 0; z-index: 100;">
+        <div class="container">
+            <a class="navbar-brand fw-bold animate__animated animate__pulse animate__infinite animate__slow" href="#"
+                style="color: white; font-size: 1.5rem;">
+                <i class="bi bi-mortarboard-fill me-2"></i>GradeHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                style="border-color: rgba(255,255,255,0.3);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" style="color: white; opacity: 0.9;">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features" style="color: white; opacity: 0.9;">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" style="color: white; opacity: 0.9;">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" style="color: white; opacity: 0.9;">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container" style="padding-top: 60px; padding-bottom: 60px;" id="home">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <div class="card shadow-lg animate-scale-in"
+                    style="border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                    <div class="row g-0">
+                        <!-- Left Side - Welcome Section -->
+                        <div class="col-md-5 d-flex align-items-center animate-slide-left"
+                            style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px 40px; position: relative; overflow: hidden;">
+                            <div
+                                style="position: absolute; inset: 0; background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%); pointer-events: none;">
+                            </div>
+                            <div class="text-center w-100" style="position: relative; z-index: 1;">
+                                <div class="animate-float"
+                                    style="font-size: 4.5rem; margin-bottom: 24px; display: inline-block;">
+                                    <i class="bi bi-mortarboard-fill"></i>
+                                </div>
+                                <h2 class="fw-bold mb-3 animate-fade-in-up delay-1"
+                                    style="font-size: 1.8rem; letter-spacing: -0.5px;">Grading Systems</h2>
+                                <p class="mb-4 animate-fade-in-up delay-2"
+                                    style="opacity: 0.88; line-height: 1.6; font-size: 0.95rem;">Access your academic
+                                    performance across different educational levels instantly.</p>
+                                <div class="animate-fade-in-up delay-3"
+                                    style="background: rgba(255,255,255,0.12); padding: 22px 18px; border-radius: 16px; backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15);">
+                                    <p class="small mb-0" style="font-weight: 500;"><i
+                                            class="bi bi-lightning-charge-fill me-2"
+                                            style="font-size: 1rem;"></i>Real-time calculations</p>
+                                    <p class="small mb-0 mt-2" style="font-weight: 500;"><i
+                                            class="bi bi-shield-check me-2" style="font-size: 1rem;"></i>Verified
+                                        accuracy</p>
+                                    <p class="small mb-0 mt-2" style="font-weight: 500;"><i
+                                            class="bi bi-rocket-takeoff me-2" style="font-size: 1rem;"></i>Instant
+                                        results</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Selection Options -->
+                        <div class="col-md-7 animate-slide-right"
+                            style="padding: 50px 45px; background: rgba(255,255,255,0.98);">
+                            <div class="text-center mb-5">
+                                <h3 class="fw-bold animate-fade-in-up delay-2"
+                                    style="color: #1f2937; font-size: 1.7rem; letter-spacing: -0.5px;">Welcome Back!
+                                </h3>
+                                <p class="text-muted animate-fade-in-up delay-3"
+                                    style="font-size: 0.95rem; opacity: 0.75;">Pick your educational level to continue
+                                </p>
+                            </div>
+
+                            <div class="d-grid gap-3">
+                                <!-- Secondary School Button -->
+                                <a href="sec.html"
+                                    class="btn btn-lg d-flex align-items-center justify-content-between text-start p-4 animate-fade-in-up delay-4"
+                                    style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border: none; border-radius: 14px; color: white; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 8px 20px rgba(245, 87, 108, 0.2); font-weight: 600;"
+                                    onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 32px rgba(245, 87, 108, 0.35)'"
+                                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(245, 87, 108, 0.2)'">
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            style="background: rgba(255,255,255,0.25); padding: 14px; border-radius: 12px; margin-right: 18px;">
+                                            <i class="bi bi-book" style="font-size: 1.6rem;"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold" style="font-size: 1.05rem;">Secondary School</div>
+                                            <small style="opacity: 0.92; font-size: 0.85rem;">Grade 0-100 system</small>
+                                        </div>
+                                    </div>
+                                    <i class="bi bi-chevron-right" style="font-size: 1.3rem; opacity: 0.8;"></i>
+                                </a>
+
+                                <!-- Polytechnic Button -->
+                                <a href="poly.html"
+                                    class="btn btn-lg d-flex align-items-center justify-content-between text-start p-4 animate-fade-in-up delay-5"
+                                    style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border: none; border-radius: 14px; color: white; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 8px 20px rgba(79, 172, 254, 0.2); font-weight: 600;"
+                                    onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 32px rgba(79, 172, 254, 0.35)'"
+                                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(79, 172, 254, 0.2)'">
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            style="background: rgba(255,255,255,0.25); padding: 14px; border-radius: 12px; margin-right: 18px;">
+                                            <i class="bi bi-mortarboard" style="font-size: 1.6rem;"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold" style="font-size: 1.05rem;">Polytechnic</div>
+                                            <small style="opacity: 0.92; font-size: 0.85rem;">GPA 0.0-4.0 system</small>
+                                        </div>
+                                    </div>
+                                    <i class="bi bi-chevron-right" style="font-size: 1.3rem; opacity: 0.8;"></i>
+                                </a>
+
+                                <!-- University Button -->
+                                <a href="uni.html"
+                                    class="btn btn-lg d-flex align-items-center justify-content-between text-start p-4 animate-fade-in-up delay-6"
+                                    style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); border: none; border-radius: 14px; color: white; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 8px 20px rgba(250, 112, 154, 0.2); font-weight: 600;"
+                                    onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 32px rgba(250, 112, 154, 0.35)'"
+                                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(250, 112, 154, 0.2)'">
+                                    <div class="d-flex align-items-center">
+                                        <div
+                                            style="background: rgba(255,255,255,0.25); padding: 14px; border-radius: 12px; margin-right: 18px;">
+                                            <i class="bi bi-bank2" style="font-size: 1.6rem;"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold" style="font-size: 1.05rem;">University</div>
+                                            <small style="opacity: 0.92; font-size: 0.85rem;">CGPA 0.0-5.0
+                                                system</small>
+                                        </div>
+                                    </div>
+                                    <i class="bi bi-chevron-right" style="font-size: 1.3rem; opacity: 0.8;"></i>
+                                </a>
+                            </div>
+
+                            <div class="text-center mt-5">
+                                <small class="text-muted" style="font-size: 0.85rem;">Have questions? <a href="#contact"
+                                        style="color: #667eea; text-decoration: none; font-weight: 600;">Get
+                                        help</a></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+
+    <!-- Features Section -->
+    <div class="container py-5" id="features">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h2 class="text-center fw-bold mb-5" style="color: white;">Why Choose GradeHub?</h2>
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center"
+                            style="background: rgba(255,255,255,0.95); border: none; border-radius: 15px; padding: 30px; transition: all 0.3s;"
+                            onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.2)'"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            <div style="font-size: 3rem; color: #667eea; margin-bottom: 15px;">
+                                <i class="bi bi-lightning-charge-fill"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Lightning Fast</h5>
+                            <p class="text-muted">Get instant grade calculations without any delays. Our system
+                                processes your scores in milliseconds.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center"
+                            style="background: rgba(255,255,255,0.95); border: none; border-radius: 15px; padding: 30px; transition: all 0.3s;"
+                            onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.2)'"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            <div style="font-size: 3rem; color: #4facfe; margin-bottom: 15px;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">100% Accurate</h5>
+                            <p class="text-muted">Verified algorithms ensure precise grade calculations based on
+                                official grading standards.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center"
+                            style="background: rgba(255,255,255,0.95); border: none; border-radius: 15px; padding: 30px; transition: all 0.3s;"
+                            onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.2)'"
+                            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                            <div style="font-size: 3rem; color: #fa709a; margin-bottom: 15px;">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Mobile Friendly</h5>
+                            <p class="text-muted">Access your grades anywhere, anytime. Fully responsive design works on
+                                all devices.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works Subsection -->
+                <div class="mt-5 pt-5" style="border-top: 1px solid rgba(255,255,255,0.15);">
+                    <h3 class="text-center fw-bold mb-4" style="color: white; font-size: 1.5rem;">How It Works</h3>
+                    <p class="text-center mb-5" style="color: rgba(255,255,255,0.85);">Three simple steps from launch to
+                        results.</p>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="how-step h-100">
+                                <div class="d-flex align-items-center mb-3 gap-2">
+                                    <div class="timeline-dot"></div>
+                                    <span class="fw-bold text-uppercase" style="color: #667eea; font-size: 0.9rem;">Step
+                                        1</span>
+                                </div>
+                                <h5 class="fw-bold">Pick your level</h5>
+                                <p class="text-muted mb-0">Choose Secondary, Polytechnic, or University to load the
+                                    right
+                                    calculator.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="how-step h-100">
+                                <div class="d-flex align-items-center mb-3 gap-2">
+                                    <div class="timeline-dot"></div>
+                                    <span class="fw-bold text-uppercase" style="color: #667eea; font-size: 0.9rem;">Step
+                                        2</span>
+                                </div>
+                                <h5 class="fw-bold">Enter your score</h5>
+                                <p class="text-muted mb-0">Input your marks or GPA with instant validation and visual
+                                    feedback.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="how-step h-100">
+                                <div class="d-flex align-items-center mb-3 gap-2">
+                                    <div class="timeline-dot"></div>
+                                    <span class="fw-bold text-uppercase" style="color: #667eea; font-size: 0.9rem;">Step
+                                        3</span>
+                                </div>
+                                <h5 class="fw-bold">See your band</h5>
+                                <p class="text-muted mb-0">Results are highlighted by category so you immediately know
+                                    where you
+                                    stand.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card scroll-animate"
+                    style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: none; border-radius: 20px; padding: 40px; color: white;">
+                    <div class="row text-center">
+                        <div class="col-md-3 col-6 mb-4 mb-md-0 animate-fade-in-up delay-1">
+                            <div class="counter" data-target="1000" data-suffix="+"
+                                style="font-size: 2.5rem; font-weight: bold;">0+</div>
+                            <div style="opacity: 0.9;">Students Helped</div>
+                        </div>
+                        <div class="col-md-3 col-6 mb-4 mb-md-0 animate-fade-in-up delay-2">
+                            <div class="counter" data-target="3" data-suffix=""
+                                style="font-size: 2.5rem; font-weight: bold;">0</div>
+                            <div style="opacity: 0.9;">Grading Systems</div>
+                        </div>
+                        <div class="col-md-3 col-6 animate-fade-in-up delay-3">
+                            <div class="counter" data-target="24" data-suffix="/7"
+                                style="font-size: 2.5rem; font-weight: bold;">0/7</div>
+                            <div style="opacity: 0.9;">Available</div>
+                        </div>
+                        <div class="col-md-3 col-6 animate-fade-in-up delay-4">
+                            <div class="counter" data-target="100" data-suffix="%"
+                                style="font-size: 2.5rem; font-weight: bold;">0%</div>
+                            <div style="opacity: 0.9;">Free</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="container py-5" id="about">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card"
+                    style="background: white; border: none; border-radius: 20px; padding: 50px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+                    <h2 class="text-center fw-bold mb-4" style="color: #667eea;">About GradeHub</h2>
+                    <p class="text-center text-muted mb-4">Your trusted companion for academic grade calculations</p>
+                    <p style="line-height: 1.8; color: #666;">
+                        GradeHub is designed to help students across different educational levels understand their
+                        academic performance quickly and accurately.
+                        Whether you're in secondary school, polytechnic, or university, our platform provides instant
+                        grade calculations based on official
+                        grading standards. Simply select your educational level, enter your scores, and get immediate
+                        results with corresponding grade classifications.
+                    </p>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-check-circle-fill me-3" style="color: #667eea; font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="fw-bold">Easy to Use</h6>
+                                    <small class="text-muted">Simple interface for all users</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-check-circle-fill me-3" style="color: #667eea; font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="fw-bold">No Registration</h6>
+                                    <small class="text-muted">Start using immediately</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-check-circle-fill me-3" style="color: #667eea; font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="fw-bold">Multiple Systems</h6>
+                                    <small class="text-muted">Covers all major grading standards</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <i class="bi bi-check-circle-fill me-3" style="color: #667eea; font-size: 1.5rem;"></i>
+                                <div>
+                                    <h6 class="fw-bold">Always Updated</h6>
+                                    <small class="text-muted">Current grading standards</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact/Footer Section -->
+    <div class="container py-5" id="contact">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center text-white mb-4">
+                    <h3 class="fw-bold mb-3">Get in Touch</h3>
+                    <p style="opacity: 0.9;">Have questions or feedback? We'd love to hear from you!</p>
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-light btn-lg mx-2" style="border-radius: 50px; padding: 12px 30px;">
+                            <i class="bi bi-envelope-fill me-2"></i>Email Us
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg mx-2"
+                            style="border-radius: 50px; padding: 12px 30px;">
+                            <i class="bi bi-chat-dots-fill me-2"></i>Live Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4" style="background: rgba(0,0,0,0.2); backdrop-filter: blur(10px); color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-mortarboard-fill me-2"></i>GradeHub</h5>
+                    <p style="opacity: 0.8; font-size: 0.9rem;">Empowering students with instant grade calculations
+                        across multiple educational systems.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" style="color: white; opacity: 0.8; text-decoration: none;"><i
+                                    class="bi bi-chevron-right me-1"></i>Home</a></li>
+                        <li class="mb-2"><a href="#features"
+                                style="color: white; opacity: 0.8; text-decoration: none;"><i
+                                    class="bi bi-chevron-right me-1"></i>Features</a></li>
+                        <li class="mb-2"><a href="#about" style="color: white; opacity: 0.8; text-decoration: none;"><i
+                                    class="bi bi-chevron-right me-1"></i>About</a></li>
+                        <li class="mb-2"><a href="#contact"
+                                style="color: white; opacity: 0.8; text-decoration: none;"><i
+                                    class="bi bi-chevron-right me-1"></i>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold mb-3">Connect With Us</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" style="color: white; font-size: 1.5rem; opacity: 0.8; transition: opacity 0.3s;"
+                            onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" style="color: white; font-size: 1.5rem; opacity: 0.8; transition: opacity 0.3s;"
+                            onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                        <a href="#" style="color: white; font-size: 1.5rem; opacity: 0.8; transition: opacity 0.3s;"
+                            onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" style="color: white; font-size: 1.5rem; opacity: 0.8; transition: opacity 0.3s;"
+                            onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.2); margin: 30px 0;">
+            <div class="text-center" style="opacity: 0.8; font-size: 0.9rem;">
+                <p class="mb-0">&copy; 2026 GradeHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="toTop" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        let statsAnimated = false; // Track if stats have been animated
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+
+                    // Animate counters when statistics section is visible
+                    if (entry.target.querySelector('.counter') && !statsAnimated) {
+                        statsAnimated = true;
+                        const counters = entry.target.querySelectorAll('.counter');
+                        counters.forEach(counter => {
+                            const target = parseInt(counter.getAttribute('data-target'));
+                            const suffix = counter.getAttribute('data-suffix');
+                            animateCounter(counter, target, suffix, 2000);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-animate elements
+        document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+
+        // Enhanced counter animation for statistics
+        function animateCounter(element, target, suffix, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + suffix;
+                    // Add a pulse effect when counter finishes
+                    element.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        element.style.transform = 'scale(1)';
+                    }, 200);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + suffix;
+                }
+            }, 16);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add pulse animation to navbar on scroll
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Scroll-to-top button
+        const toTopBtn = document.getElementById('toTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 320) {
+                toTopBtn.classList.add('show');
+            } else {
+                toTopBtn.classList.remove('show');
+            }
+        });
+
+        toTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>
