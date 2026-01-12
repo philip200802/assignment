@@ -1,5 +1,5 @@
 function grade() {
-        let scoreInput = Number(numberOne.value)
+        let scoreInput = numberOne.value
         if (scoreInput === "") {
             show.style.display = 'block'
             show1.style.display = "none"
