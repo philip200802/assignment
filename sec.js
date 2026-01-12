@@ -1,6 +1,6 @@
 function grade() {
         let scoreInput = Number(numberOne.value)
-        if (numberOne === "") {
+        if (scoreInput === "") {
             show.style.display = 'block'
             show1.style.display = "none"
         } else if (scoreInput <= 100 && scoreInput >= 70) {
